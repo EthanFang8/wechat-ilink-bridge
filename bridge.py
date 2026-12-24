@@ -502,8 +502,8 @@ def serve_loop(args) -> int:
                 if stop.is_set():
                     break
                 payload = load_json(f)
-                if not payload:
-                    log(f"outbox 文件损坏，移到 sent 旁置：{f.name}")
+                if not isinstance(payload, dict) or not payload:
+                    log(f"outbox 文件需要非空 JSON 对象，移到 sent 旁置：{f.name}")
                     os.replace(f, OUTBOX_SENT / (f.name + ".bad"))
                     continue
                 to_user = payload.get("to_user_id") or session.get("ilink_user_id")
